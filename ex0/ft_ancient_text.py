@@ -1,4 +1,4 @@
-import typing
+from typing import IO
 import sys
 
 
@@ -11,7 +11,7 @@ def ft_ancient_text():
     file_name = sys.argv[1]
     print(f"Accessing file '{file_name}'")
     try:
-        f = open(file_name, "r")
+        f: IO[str] = open(file_name, "r")
     except OSError as e:
         print(f"Error opening file '{file_name}': {e}")
         return
